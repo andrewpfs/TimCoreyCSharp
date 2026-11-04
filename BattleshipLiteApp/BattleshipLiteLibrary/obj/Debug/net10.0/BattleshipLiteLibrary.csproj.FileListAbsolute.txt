@@ -1,0 +1,12 @@
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/bin/Debug/net10.0/BattleshipLiteLibrary.deps.json
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/bin/Debug/net10.0/BattleshipLiteLibrary.dll
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/bin/Debug/net10.0/BattleshipLiteLibrary.pdb
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.GeneratedMSBuildEditorConfig.editorconfig
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.AssemblyInfoInputs.cache
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.AssemblyInfo.cs
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.csproj.CoreCompileInputs.cache
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.sourcelink.json
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.dll
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/refint/BattleshipLiteLibrary.dll
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/BattleshipLiteLibrary.pdb
+/Users/andrew/Documents/projects/CSharp/BattleshipLiteApp/BattleshipLiteLibrary/obj/Debug/net10.0/ref/BattleshipLiteLibrary.dll

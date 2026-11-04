@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BattleshipLiteLibrary", "BattleshipLiteLibrary\BattleshipLiteLibrary.csproj", "{C50D6059-AF64-412F-B374-7FE47421541D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BattleshipLite", "BattleshipLite\BattleshipLite.csproj", "{22E64EDC-E261-4729-95B3-5C39A43AE65C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C50D6059-AF64-412F-B374-7FE47421541D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C50D6059-AF64-412F-B374-7FE47421541D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C50D6059-AF64-412F-B374-7FE47421541D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C50D6059-AF64-412F-B374-7FE47421541D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22E64EDC-E261-4729-95B3-5C39A43AE65C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22E64EDC-E261-4729-95B3-5C39A43AE65C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22E64EDC-E261-4729-95B3-5C39A43AE65C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22E64EDC-E261-4729-95B3-5C39A43AE65C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
