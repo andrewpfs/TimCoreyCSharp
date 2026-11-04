@@ -57,9 +57,18 @@ namespace BattleShipLite
             do
             {
                 string shot = AskForShot();
-                (row, column) = GameLogic.SplitShotIntoRowAndColumn(shot);
+                try
+                {
+                    (row, column) = GameLogic.SplitShotIntoRowAndColumn(shot);
+                    isValidShot = GameLogic.ValidateShot(activePlayer, row, column);
+
+                }
+                catch (Exception ex)
+                {
+                    // Console.WriteLine("Error: ", ex.Message);
+                    isValidShot = false;
+                }
                 
-                isValidShot = GameLogic.ValidateShot(activePlayer, row, column);
 
                 if (isValidShot == false)
                 {
@@ -72,19 +81,37 @@ namespace BattleShipLite
             bool isAHit = GameLogic.IdentifyShotResult(opponent, row, column);
             // determein if its valid shot
             // go back to the beginning if not valid shot
-
+            
             //determine shot results
             //record results
             GameLogic.MarkShotResult(activePlayer, row, column, isAHit);
+
+            DisplayShotResults(row, column, isAHit);
+        }
+
+        private static void DisplayShotResults(string row, int column, bool isAHit)
+        {
+            if (isAHit)
+            {
+                Console.WriteLine($"{row} {column} is a hit!");
+            }
+            else
+            {
+                Console.WriteLine($"{row} {column} is a miss.");
+            }
+
+            Console.WriteLine();
         }
 
         private static string AskForShot()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("\n\nPlease enter your shot selection: ");
+            return Console.ReadLine();
         }
 
         private static void DisplayShotGrid(PlayerInfoModel activePlayer)
         {
+            Console.WriteLine($"{activePlayer.UserName}'s turn");
             string currentRow = activePlayer.ShotGrid[0].SpotLetter;
 
             foreach (var gridSpot in activePlayer.ShotGrid)
@@ -98,7 +125,7 @@ namespace BattleShipLite
                 
                 if (gridSpot.Status == GridSpotStatus.Empty)
                 {
-                    Console.Write($" {gridSpot.SpotLetter} {gridSpot.SpotNumber}");
+                    Console.Write($" {gridSpot.SpotLetter}{gridSpot.SpotNumber}");
                 }
                 else if (gridSpot.Status == GridSpotStatus.Hit)
                 {
@@ -106,7 +133,7 @@ namespace BattleShipLite
                 }
                 else if (gridSpot.Status == GridSpotStatus.Miss)
                 {
-                    Console.Write(" O ");
+                    Console.Write(" O  ");
                 }
                 else
                 {
@@ -152,7 +179,15 @@ namespace BattleShipLite
                 Console.WriteLine("Where do you want to place your ship number {0}", model.ShipLocations.Count + 1);
                 string location = Console.ReadLine();
 
-                bool isValidLocation = GameLogic.PlaceShip(model, location);
+                bool isValidLocation = false;
+                try
+                {
+                    isValidLocation = GameLogic.PlaceShip(model, location);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error :",ex.Message);
+                }
                 if (!isValidLocation)
                 {
                     Console.WriteLine("That was not a valid location. Please try again");

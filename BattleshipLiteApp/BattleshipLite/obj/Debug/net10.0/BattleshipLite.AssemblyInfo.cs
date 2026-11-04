@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BattleshipLite")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee93b3a7ddcda396e727a9e4b473007b522d96ed")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53521baff47fa2711439af891175c8307e0b1544")]
 [assembly: System.Reflection.AssemblyProductAttribute("BattleshipLite")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BattleshipLite")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
