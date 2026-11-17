@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BasicMathDemoApp", "BasicMathDemoApp\BasicMathDemoApp.csproj", "{F5BCBC24-B570-4D08-9255-E2B56F5837E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calculator", "Calculator\Calculator.csproj", "{3E33E7F4-A457-43F0-A703-17DED92717A2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MathTests.cs", "MathTests.cs\MathTests.cs.csproj", "{2C5D29AC-BE96-4875-BD38-97CC5B3F7B25}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F5BCBC24-B570-4D08-9255-E2B56F5837E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5BCBC24-B570-4D08-9255-E2B56F5837E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5BCBC24-B570-4D08-9255-E2B56F5837E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5BCBC24-B570-4D08-9255-E2B56F5837E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E33E7F4-A457-43F0-A703-17DED92717A2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E33E7F4-A457-43F0-A703-17DED92717A2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E33E7F4-A457-43F0-A703-17DED92717A2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E33E7F4-A457-43F0-A703-17DED92717A2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C5D29AC-BE96-4875-BD38-97CC5B3F7B25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C5D29AC-BE96-4875-BD38-97CC5B3F7B25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C5D29AC-BE96-4875-BD38-97CC5B3F7B25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C5D29AC-BE96-4875-BD38-97CC5B3F7B25}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
