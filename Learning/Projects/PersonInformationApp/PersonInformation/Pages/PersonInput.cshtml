@@ -1,0 +1,37 @@
+@page
+@model PersonInformation.Pages.PersonInput
+
+@{
+    ViewData["Title"] = "User Information";
+}
+
+
+<h1>
+    Enter your information here: 
+</h1>
+<form method="post">
+    <div>
+        <label asp-for = "Input.FirstName">Enter your First Name: </label>
+        <input class = "input-label" placeholder = "Andrew" asp-for="Input.FirstName"/>
+    </div>
+    <div>
+        <label asp-for ="Input.LastName">Enter your Last Name: </label>
+        <input class = "input-label" placeholder = "Ha" asp-for="Input.LastName"/>
+    </div>
+    <div>
+        <label asp-for ="Input.Email">Enter your Email Address: </label>
+        <input class ="input-label" type ="email" placeholder = "andrewha@gmail.com" asp-for="Input.Email"/>
+    </div>
+    <br/>
+    <button type="submit" class = "btn btn-primary">Submit</button>
+</form>
+
+@if(string.IsNullOrEmpty(Model.Input.FirstName) == false)
+{
+    <h2>
+        Here is your information:
+        <h2>First Name: @Model.Input.FirstName</h2>
+        <h2>Last Name: @Model.Input.LastName</h2>
+        <h2>Email Address: @Model.Input.Email</h2>
+    </h2>
+}
