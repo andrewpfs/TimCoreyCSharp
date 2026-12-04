@@ -1,0 +1,18 @@
+@page "/person"
+@using BlazorMiniProject.Models
+
+<EditForm Model = "person" OnValidSubmit="ValidSubmit">
+    
+    
+</EditForm>
+
+<h3>PersonInformation</h3>
+
+@code {
+
+    public void ValidSubmit()
+    {
+        PersonModel person = new();
+        
+    }
+}
