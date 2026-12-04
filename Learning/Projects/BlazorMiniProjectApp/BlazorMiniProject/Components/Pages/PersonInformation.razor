@@ -1,18 +1,58 @@
 @page "/person"
-@using BlazorMiniProject.Models
+@using System.Reflection
+@rendermode InteractiveServer
 
-<EditForm Model = "person" OnValidSubmit="ValidSubmit">
-    
-    
-</EditForm>
+@using BlazorMiniProject.Models
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Reflection
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Reflection
+@using BlazorMiniProject.Models
+@using Microsoft.AspNetCore.Components.Forms
+
 
 <h3>PersonInformation</h3>
 
+<EditForm Model = "formData" OnValidSubmit="ValidSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label for = "first-name" class = "form-label">@nameof(formData.FirstName)</label>
+    <InputText id = "first-name" @bind-Value="formData.FirstName" class = "form-control" ></InputText>
+    <label for = "last-name" class = "form-label">@nameof(formData.LastName)</label>
+    <InputText id = "last-name" @bind-Value="formData.LastName" class = "form-control" ></InputText>
+    <label for = "active-status" >@nameof(formData.IsActive)</label>
+    <InputCheckbox id = "active-status" @bind-Value="formData.IsActive" class = "form-check-input"></InputCheckbox>
+    <button class  = "btn btn-primary" type = "submit">Submit</button>
+    
+</EditForm>
+
+@if (submittedPerson != null)
+{
+    <ul>
+        @foreach(PropertyInfo property in properties){
+            <li>@property.Name : @property.GetValue(submittedPerson)</li>
+        }
+    </ul>
+}
+
+
 @code {
 
-    public void ValidSubmit()
+    PersonModel formData = new();
+    PersonModel? submittedPerson;
+    private PropertyInfo[] properties = typeof(PersonModel).GetProperties();
+
+    private void ValidSubmit()
     {
-        PersonModel person = new();
-        
+        submittedPerson = formData;
+        formData = new();
     }
 }
