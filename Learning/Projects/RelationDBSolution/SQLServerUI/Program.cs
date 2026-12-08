@@ -13,11 +13,48 @@ namespace SQLServerUI
 
             SqlCrud sql = new SqlCrud(GetConnectionString());
             // ReadAllContacts(sql);
-            ReadContact(sql,1);
+            ReadContact(sql,3);
+            //UpdateContact();
+           // CreateNewContact(sql);
+            RemovePhoneNumberFromContact(sql, 3,3);
             Console.ReadLine();
+            
+            
         }
 
+        private static void CreateNewContact(SqlCrud sql)
+        {
+            FullContactModel user = new FullContactModel
+            {
+                BasicInfo = new BasicContactModel
+                {
+                    FirstName = "Who",
+                    LastName = "Ha"
+                }
+            };
+            user.EmailAddresses.Add(new EmailAddressModel{Id = 2,EmailAddress = "andrew@hotmail.com"});
+            user.EmailAddresses.Add(new EmailAddressModel{ EmailAddress = "andrewisgreat@gmail.com"});
+            user.PhoneNumbers.Add(new PhoneNumberModel{ PhoneNumber = "555-1212"});
+            user.PhoneNumbers.Add(new PhoneNumberModel{Id = 2,PhoneNumber = "444-1234"});
 
+            sql.CreateContact(user);
+
+        }
+
+        private static void RemovePhoneNumberFromContact(SqlCrud sql, int contactId, int phoneNumberId)
+        {
+            sql.RemovePhoneNumberFromContact(contactId, phoneNumberId);
+        }
+        private static void UpdateContact(SqlCrud sql)
+        {
+            BasicContactModel contact = new BasicContactModel
+            {
+                Id = 1,
+                FirstName = "Timothy",
+                LastName = "Corey"
+            };
+            sql.UpdateContactName(contact);
+        }
         private static void ReadAllContacts(SqlCrud query)
         {
             var rows = query.GetAllContact();

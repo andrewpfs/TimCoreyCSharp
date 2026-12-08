@@ -53,7 +53,67 @@ public class SqlCrud
     public void CreateContact(FullContactModel contact)
     {
         //save teh basic contact
+        string query = "insert into dbo.Contacts (FirstName,LastName) values (@FirstName,@LastName)";
+        db.SaveData(query,new {contact.BasicInfo.FirstName, contact.BasicInfo.LastName}, _connectionString);
         //get the id number of hte contact 
-        
+        query = "select Id from dbo.Contacts where FirstName = @FirstName and LastName = @LastName";
+        var contactId = db.LoadData<IdLookupModel, dynamic>(query,
+            new { contact.BasicInfo.FirstName, contact.BasicInfo.LastName }, _connectionString).First().Id;
+        //identify if the phone number exists
+        foreach (var phoneNumber in contact.PhoneNumbers)
+        {
+            if (phoneNumber.Id == 0)
+            {
+                query = "insert into dbo.PhoneNumbers (PhoneNumber) values (@PhoneNumber)";
+                db.SaveData(query, new {phoneNumber.PhoneNumber}, _connectionString);
+
+                query = "select Id from dbo.PhoneNumbers where PhoneNumber = @PhoneNumber";
+                phoneNumber.Id =
+                    db.LoadData<IdLookupModel, dynamic>(query, new { phoneNumber.PhoneNumber }, _connectionString).First().Id;
+            }
+
+            query =
+                "insert into dbo.ContactPhoneNumbers (ContactId, PhoneNumberId) values (@ContactId, @PhoneNumberId)";
+            db.SaveData(query,new {ContactId = contactId, PhoneNumberId = phoneNumber.Id},_connectionString);
+        }
+
+        foreach (var email in contact.EmailAddresses)
+        {
+            if (email.Id == 0)
+            {
+                query = "insert into dbo.emails (EmailAddress) values (@EmailAddress);";
+                db.SaveData(query, new {email.EmailAddress}, _connectionString);
+                query = "select Id from dbo.Emails where EmailAddress = @EmailAddress";
+                email.Id = db.LoadData<IdLookupModel, dynamic>(query, new { email.EmailAddress }, _connectionString).First().Id;
+            }
+
+            query = "insert into dbo.ContactEmail (ContactId, EmailAddressId) values (@ContactId, @EmailAddressId)";
+            db.SaveData(query, new {ContactID = contactId, EmailAddressId = email.Id}, _connectionString);
+        }
+    }
+
+    public void UpdateContactName(BasicContactModel contact)
+    {
+        string query = "update dbo.Contacts set FirstName = @FirstName, LastName=@LastName where Id = @Id";
+        db.SaveData(query, contact, _connectionString);
+    }
+
+    public void RemovePhoneNumberFromContact(int contactId, int phoneNumberId)
+    {
+        //find al usages of the phone number id 
+            //if 1 then delete link and phone number
+            //if 1+ then deletel ink for contact
+            string query =
+                "select Id, ContactId, PhoneNumberId from dbo.ContactPhoneNumbers where PhoneNumberId = @PhoneNumberId";
+            var links = db.LoadData<ContactPhoneNumberModel, dynamic>(query, new { PhoneNumberId = phoneNumberId },
+                _connectionString);
+            query =
+                "delete from dbo.ContactPhoneNumbers where PhoneNumberId = @PhoneNumberId and ContactId = @ContactId";
+            db.SaveData(query, new {PhoneNumberId = phoneNumberId, ContactId = @contactId},_connectionString);
+            if (links.Count == 1)
+            {
+                query = "delete from dbo.PhoneNumbers where Id = @PhoneNumberId";
+                db.SaveData(query, new {PhoneNumberId = phoneNumberId}, _connectionString);
+            }
     }
 }
